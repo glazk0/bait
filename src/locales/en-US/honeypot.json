@@ -1,0 +1,31 @@
+{
+  "embed": {
+    "title": "Honeypot triggered",
+    "fields": {
+      "user": "User",
+      "action": "Action",
+      "channel": "Channel",
+      "content": "Content"
+    },
+    "empty_content": "_no content_"
+  },
+  "actions": {
+    "none": "none",
+    "softban": "soft-banned",
+    "ban": "banned"
+  },
+  "notice": {
+    "success": "🪤 **Hi! I'm Bait.** I've set myself up for you.\n• Honeypot: {{honeypot}}\n• Logs: {{logChannel}}\n• Action: `softban` (ban, then unban right after)\n\nMake sure I have **Ban Members**, and move my role ({{role}}) above any account that could get compromised. Discord only lets me ban members below me.",
+    "failure_no_permission": "🪤 **Hi! I'm Bait.** I couldn't set myself up automatically because I'm missing the **Manage Channels** and/or **Manage Roles** permission. Grant them and re-invite me, or use the button below to configure things manually.",
+    "failure_unknown": "🪤 **Hi! I'm Bait.** Auto-setup didn't work: `{{error}}`. Use the button below to configure things manually.",
+    "buttons": {
+      "configure": "Configure",
+      "support": "Support server"
+    }
+  },
+  "topics": {
+    "honeypot": "🪤 Honeypot trap. Do not post here. Any message will trigger moderation.",
+    "log": "🪤 Bait moderation logs."
+  },
+  "warning": "🪤 **Heads up!** Don't post anything in this channel. Any message here will trigger moderation."
+}

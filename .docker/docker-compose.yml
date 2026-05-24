@@ -1,0 +1,53 @@
+name: bait
+
+services:
+  bot:
+    build:
+      context: ..
+      dockerfile: .docker/Dockerfile
+    container_name: bait-bot
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      DATABASE_URL: postgres://${POSTGRES_USER:-bait}:${POSTGRES_PASSWORD:-bait}@postgres:5432/${POSTGRES_DB:-bait}
+      REDIS_URL: redis://redis:6379
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: bait-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bait}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bait}
+      POSTGRES_DB: ${POSTGRES_DB:-bait}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bait} -d ${POSTGRES_DB:-bait}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8-alpine
+    container_name: bait-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
+  redis-data:

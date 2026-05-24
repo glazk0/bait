@@ -1,0 +1,35 @@
+{
+  "ping": {
+    "description": "Check the bot's latency.",
+    "reply": "Pong! Websocket latency is {{ms}}ms."
+  },
+  "setup": {
+    "description": "Configure the honeypot for this server.",
+    "modal_title": "Configure honeypot",
+    "fields": {
+      "channel": {
+        "label": "Honeypot channel",
+        "description": "Any message posted here will trip the honeypot."
+      },
+      "log_channel": {
+        "label": "Log channel (optional)",
+        "description": "Where action logs are posted. Leave it empty to turn logs off."
+      },
+      "action": {
+        "label": "Action",
+        "description": "What should happen when the honeypot is triggered."
+      }
+    },
+    "actions": {
+      "none": "None (log only)",
+      "softban": "Softban (ban, then unban right after)",
+      "ban": "Ban"
+    },
+    "errors": {
+      "channel_required": "Please pick a honeypot channel before saving.",
+      "invalid_action": "That action isn't valid. Use one of: `none`, `softban`, or `ban`."
+    },
+    "success": "All set, the honeypot is configured.\n• Channel: {{channel}}\n• Action: `{{action}}`\n• Log channel: {{logChannel}}",
+    "log_channel_disabled": "_disabled_"
+  }
+}

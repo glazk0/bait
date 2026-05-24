@@ -1,0 +1,31 @@
+{
+  "embed": {
+    "title": "Honeypot déclenché",
+    "fields": {
+      "user": "Utilisateur",
+      "action": "Action",
+      "channel": "Salon",
+      "content": "Contenu"
+    },
+    "empty_content": "_aucun contenu_"
+  },
+  "actions": {
+    "none": "aucune",
+    "softban": "soft-banni",
+    "ban": "banni"
+  },
+  "notice": {
+    "success": "🪤 **Bonjour ! Je suis Bait.** Je me suis configuré pour toi.\n• Honeypot : {{honeypot}}\n• Logs : {{logChannel}}\n• Action : `softban` (ban, puis déban dans la foulée)\n\nAssure-toi que j'ai la permission **Bannir des membres**, et place mon rôle ({{role}}) au-dessus de tout compte susceptible d'être compromis. Discord ne me laisse bannir que les membres en dessous de moi.",
+    "failure_no_permission": "🪤 **Bonjour ! Je suis Bait.** Je n'ai pas pu me configurer automatiquement, il me manque la permission **Gérer les salons** et/ou **Gérer les rôles**. Accorde-les et réinvite-moi, ou utilise le bouton ci-dessous pour configurer manuellement.",
+    "failure_unknown": "🪤 **Bonjour ! Je suis Bait.** La configuration automatique n'a pas fonctionné : `{{error}}`. Utilise le bouton ci-dessous pour configurer manuellement.",
+    "buttons": {
+      "configure": "Configurer",
+      "support": "Serveur de support"
+    }
+  },
+  "topics": {
+    "honeypot": "🪤 Piège honeypot. Ne postez pas ici. Tout message déclenche la modération.",
+    "log": "🪤 Logs de modération Bait."
+  },
+  "warning": "🪤 **Attention !** Ne poste rien dans ce salon. Tout message ici déclenchera la modération."
+}
