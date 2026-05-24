@@ -24,7 +24,7 @@ COPY drizzle ./drizzle
 RUN pnpm build
 
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm prune --prod
+    pnpm prune --prod --ignore-scripts
 
 FROM node:${NODE_VERSION}-slim AS runtime
 
